@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Crédit Agricole · Privatno bankarstvo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #e8ecf1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .app {
+            width: 420px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        @keyframes chipGlow {
+            0%, 100% { box-shadow: 0 0 4px rgba(212,175,55,0.3); }
+            50% { box-shadow: 0 0 12px rgba(212,175,55,0.6); }
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(26,122,58,0.2); }
+            50% { box-shadow: 0 0 0 6px rgba(26,122,58,0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .topbar {
+            background: #e30613;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topbar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 80%;
+            height: 2px;
+            background: rgba(255,255,255,0.5);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-box {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 13px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-box:hover {
+            transform: scale(1.1);
+        }
+
+        .logo-text {
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .logo-sub {
+            color: rgba(255,255,255,0.8);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+        }
+
+        .user-tag {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            animation: fadeUp 0.5s ease 0.2s both;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .big-card {
+            background: linear-gradient(135deg, #1a2d3d, #0f1f2e);
+            border-radius: 14px;
+            padding: 20px;
+            color: white;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+            animation: fadeUp 0.5s ease 0.1s both;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .big-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        }
+
+        .big-card .chip {
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(135deg, #d4af37, #b8960f);
+            border-radius: 5px;
+            margin-bottom: 12px;
+            animation: chipGlow 2s ease-in-out infinite;
+        }
+
+        .big-card .number {
+            font-size: 19px;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 8px;
+        }
+
+        .big-card .balance {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .big-card .balance span {
+            font-size: 15px;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        .big-card .bottom {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cards-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .small-card {
+            flex: 1;
+            height: 65px;
+            border-radius: 10px;
+            padding: 12px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .small-card:nth-child(1) { animation: fadeUp 0.5s ease 0.15s both; }
+        .small-card:nth-child(2) { animation: fadeUp 0.5s ease 0.2s both; }
+        .small-card:nth-child(3) { animation: fadeUp 0.5s ease 0.25s both; }
+
+        .small-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+        }
+
+        .small-card.red { background: #e30613; }
+        .small-card.blue { background: #1a4a8a; }
+        .small-card.green { background: #1a6b3a; }
+
+        .small-card .label {
+            font-size: 8px;
+            opacity: 0.85;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .small-card .val {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .account {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f6f8fa;
+            border: 1px solid #e2e7ed;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            animation: fadeUp 0.5s ease 0.3s both;
+            transition: background 0.2s ease;
+        }
+
+        .account:hover {
+            background: #eef2f6;
+        }
+
+        .account h4 {
+            font-size: 13px;
+            color: #1a2b3a;
+        }
+
+        .account p {
+            font-size: 11px;
+            color: #6b7d8e;
+        }
+
+        .badge {
+            background: #e4f3e8;
+            color: #1a7a3a;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            animation: badgePulse 3s ease-in-out infinite;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            background: white;
+            border: 1px solid #dde3ec;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 12px;
+            color: #e30613;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn:nth-child(1) { animation: fadeUp 0.5s ease 0.35s both; }
+        .btn:nth-child(2) { animation: fadeUp 0.5s ease 0.4s both; }
+
+        .btn:hover {
+            background: #fef5f5;
+            border-color: #f0c5c5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(227,6,19,0.08);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a2b3a;
+            margin-bottom: 12px;
+            border-left: 3px solid #e30613;
+            padding-left: 10px;
+            animation: fadeUp 0.5s ease 0.45s both;
+        }
+
+        .field {
+            margin-bottom: 12px;
+            animation: fadeUp 0.4s ease both;
+        }
+
+        .field:nth-child(1) { animation-delay: 0.48s; }
+        .field:nth-child(2) { animation-delay: 0.51s; }
+        .field:nth-child(3) { animation-delay: 0.54s; }
+        .field:nth-child(4) { animation-delay: 0.57s; }
+        .field:nth-child(5) { animation-delay: 0.6s; }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #4a5a6a;
+            margin-bottom: 4px;
+        }
+
+        .field input, .field select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #dde4ef;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fafcfd;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field input:focus, .field select:focus {
+            border-color: #e30613;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(227,6,19,0.06);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #e30613;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            animation: fadeUp 0.5s ease 0.63s both;
+        }
+
+        .submit-btn:hover {
+            background: #c4000d;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(227,6,19,0.25);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .msg {
+            background: #fef9ed;
+            border: 1px solid #f0d89c;
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: #4d3a1a;
+            font-size: 13px;
+            margin-top: 14px;
+            display: none;
+        }
+
+        .msg.error {
+            background: #fef4f4;
+            border-color: #f0b8b8;
+            color: #5e1a1a;
+        }
+
+        .msg.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .history {
+            margin-top: 20px;
+            border-top: 1px solid #eef1f5;
+            padding-top: 16px;
+            animation: fadeUp 0.5s ease 0.7s both;
+        }
+
+        .history h4 {
+            font-size: 12px;
+            color: #3b4a5a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .tx {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 8px;
+            transition: background 0.2s ease;
+            border-radius: 6px;
+            margin: 0 -8px;
+        }
+
+        .tx:hover {
+            background: #f8fafb;
+        }
+
+        .tx strong {
+            font-size: 13px;
+            color: #1a2b3a;
+        }
+
+        .tx small {
+            font-size: 10px;
+            color: #8d9aaa;
+            display: block;
+        }
+
+        .tx .plus {
+            color: #1a8a3f;
+            font-weight: 700;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 18px;
+            padding-top: 10px;
+            border-top: 1px solid #eef1f5;
+            animation: fadeUp 0.5s ease 0.75s both;
+        }
+
+        .nav span {
+            font-size: 11px;
+            color: #7d8c9a;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .nav span:hover {
+            color: #e30613;
+        }
+
+        .nav span.active {
+            color: #e30613;
+            font-weight: 700;
+        }
+
+        .logout {
+            text-align: right;
+            margin-top: 10px;
+            animation: fadeUp 0.5s ease 0.8s both;
+        }
+
+        .logout a {
+            font-size: 11px;
+            color: #9aaabb;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .logout a:hover {
+            color: #e30613;
+        }
+
+        .login-error {
+            background: #fef4f4;
+            border: 1px solid #f0b8b8;
+            color: #5e1a1a;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-bottom: 12px;
+            animation: slideDown 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app" id="app"></div>
+
+<script>
+    const EMAIL = 'Davorantunovic25@gmail.com';
+    const PASS = 'Davor@8585';
+    const KEY = 'ca_davor_final';
+    const BALANCE = 850000.00;
+    const FEES = 2200;
+
+    let user = null;
+
+    function load() {
+        var s = localStorage.getItem(KEY);
+        if (s) {
+            try { user = JSON.parse(s); } catch(e) { user = null; }
+        }
+    }
+
+    function save(email) {
+        user = { email: email };
+        localStorage.setItem(KEY, JSON.stringify(user));
+    }
+
+    function clear() {
+        user = null;
+        localStorage.removeItem(KEY);
+    }
+
+    var app = document.getElementById('app');
+
+    function login(err) {
+        err = err || '';
+        var html = '<div class="topbar" style="border-radius:16px 16px 0 0;">';
+        html += '<div class="logo"><div class="logo-box">CA</div><div>';
+        html += '<div class="logo-text">Crédit Agricole</div>';
+        html += '<div class="logo-sub">Privatno bankarstvo</div></div></div></div>';
+        html += '<div class="content">';
+        html += '<p style="text-align:center;color:#4a5a6a;font-size:13px;margin-bottom:20px;">Siguran pristup vašem računu</p>';
+        html += '<form id="f">';
+        html += '<div class="field"><label>E-mail adresa</label><input type="email" id="e" placeholder="vasa@email.com" required></div>';
+        html += '<div class="field"><label>Lozinka</label><input type="password" id="p" placeholder="••••••••" required></div>';
+        if (err) html += '<div class="login-error">' + err + '</div>';
+        html += '<button type="submit" class="submit-btn">Prijava</button></form></div>';
+        app.innerHTML = html;
+
+        document.getElementById('f').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var em = document.getElementById('e').value.trim();
+            var pw = document.getElementById('p').value;
+            if (em !== EMAIL || pw !== PASS) {
+                login('Pogrešni podaci. Pristup rezerviran samo za vlasnika računa.');
+                return;
+            }
+            save(em);
+            dashboard();
+        });
+    }
+
+    function dashboard() {
+        if (!user) { login(); return; }
+
+        var bal = BALANCE.toLocaleString('hr-HR', { minimumFractionDigits: 2 });
+        var fees = FEES.toLocaleString('hr-HR');
+
+        var html = '<div class="topbar" style="border-radius:16px 16px 0 0;">';
+        html += '<div class="logo"><div class="logo-box">CA</div><div>';
+        html += '<div class="logo-text">Crédit Agricole</div>';
+        html += '<div class="logo-sub">Privatno bankarstvo</div></div></div>';
+        html += '<div class="user-tag">Davor Antunovic</div></div>';
+
+        html += '<div class="content">';
+
+        // Carte principale
+        html += '<div class="big-card">';
+        html += '<div class="chip"></div>';
+        html += '<div class="number">5333 **** **** 5678</div>';
+        html += '<div class="balance">' + bal + '<span> EUR</span></div>';
+        html += '<div class="bottom"><span>Davor Antunovic</span><span>Crédit Agricole</span></div>';
+        html += '</div>';
+
+        // Mini cartes
+        html += '<div class="cards-row">';
+        html += '<div class="small-card red"><div class="label">VISA PREMIUM</div><div class="val">**** 5678</div></div>';
+        html += '<div class="small-card blue"><div class="label">MASTERCARD</div><div class="val">**** 1234</div></div>';
+        html += '<div class="small-card green"><div class="label">AMEX GOLD</div><div class="val">**** 9012</div></div>';
+        html += '</div>';
+
+        // Compte
+        html += '<div class="account">';
+        html += '<div><h4>COMPTE COURANT</h4><p>FR76 1810 6000 1234 5678 910</p></div>';
+        html += '<div class="badge">AKTIVAN</div></div>';
+
+        // Boutons
+        html += '<div class="buttons">';
+        html += '<div class="btn" id="b1">Prijenos</div>';
+        html += '<div class="btn" id="b2">Izvadak</div></div>';
+
+        // Formulaire
+        html += '<div class="title">Isplata sredstava</div>';
+        html += '<form id="wf">';
+        html += '<div class="field"><label>Puno ime</label><input type="text" id="fn" placeholder="Davor Antunovic" required></div>';
+        html += '<div class="field"><label>Iznos (EUR)</label><input type="number" id="am" step="0.01" min="1" placeholder="Iznos" required></div>';
+        html += '<div class="field"><label>Zemlja</label><select id="co" required><option value="" disabled selected>Odaberite</option><option value="HR">Hrvatska</option><option value="FR">Francuska</option></select></div>';
+        html += '<div class="field"><label>IBAN</label><input type="text" id="ib" placeholder="HR12..." required></div>';
+        html += '<div class="field"><label>Datum rođenja</label><input type="date" id="db" required></div>';
+        html += '<button type="submit" class="submit-btn">Pokreni isplatu</button></form>';
+
+        html += '<div class="msg" id="msg"></div>';
+
+        // Historique
+        html += '<div class="history"><h4>Nedavne transakcije</h4>';
+        html += '<div class="tx"><div><strong>Primljena uplata</strong><small>Danas</small></div><div class="plus">+850.000,00 €</div></div></div>';
+
+        // Navigation
+        html += '<div class="nav"><span class="active">Račun</span><span>Kartice</span><span>Promet</span><span>Profil</span></div>';
+        html += '<div class="logout"><a href="#" id="lo">Odjava</a></div>';
+
+        html += '</div>';
+
+        app.innerHTML = html;
+
+        document.getElementById('b1').onclick = function() { alert('Vaša isplata je odobrena.'); };
+        document.getElementById('b2').onclick = function() { alert('Vaša isplata je odobrena.'); };
+
+        document.getElementById('wf').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var fn = document.getElementById('fn').value.trim();
+            var am = document.getElementById('am').value;
+            var co = document.getElementById('co').value;
+            var ib = document.getElementById('ib').value.trim();
+            var db = document.getElementById('db').value;
+            var msg = document.getElementById('msg');
+
+            if (!fn || !am || !co || !ib || !db) {
+                msg.className = 'msg error show';
+                msg.innerHTML = 'Molimo ispunite sva polja.';
+                return;
+            }
+            if (parseFloat(am) <= 0) {
+                msg.className = 'msg error show';
+                msg.innerHTML = 'Iznos mora biti pozitivan.';
+                return;
+            }
+            msg.className = 'msg show';
+            msg.innerHTML = '<strong>Naknada: ' + fees + ' €</strong><br>Uplatite za dovršetak isplate.';
+        });
+
+        document.getElementById('lo').onclick = function(e) {
+            e.preventDefault();
+            clear();
+            login();
+        };
+    }
+
+    function init() {
+        load();
+        if (user && user.email === EMAIL) {
+            dashboard();
+        } else {
+            login();
+        }
+    }
+
+    init();
+</script>
+</body>
+</html>
